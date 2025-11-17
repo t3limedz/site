@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تعلم الحروف العربية مع الصوت</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        background-color: #fdfdfd;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        direction: rtl; /* نص عربي طبيعي */
+        text-align: right;
+    }
+    h1 {
+        text-align: center;
+        color: #4CAF50;
+    }
+    .letter-card {
+        background-color: #ffffff;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    button {
+        background-color: #4CAF50;
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+</style>
+</head>
+<body>
+
+<h1>تعلم الحروف العربية مع الصوت</h1>
+
+<div class="letter-card">
+    <span>أ</span>
+    <button onclick="playSound('a')">🔊 استمع جيدا  )</button>
+</div>
+
+<div class="letter-card">
+    <span>ب</span>
+    <button onclick="playSound('b')">🔊 استمع)</button>
+</div>
+
+<div class="letter-card">
+    <span>ت</span>
+    <button onclick="playSound('t')">🔊 استمع ()</button>
+</div>
+
+<audio id="audioPlayer"></audio>
+
+<script>
+function playSound(letter) {
+    const audio = document.getElementById('audioPlayer');
+    // ضع هنا رابط الصوت الذي تريد تشغيله لكل حرف
+    switch(letter) {
+        case 'a':
+            audio.src ='a.mp3.wav' ; 
+            break;
+        case 'b':
+            audio.src = 'b.mp3.mp3'; 
+            break;
+        case 't':
+            audio.src = 't.mp3.mp3'; 
+            break;
+        default:
+            alert('الصوت غير موجود');
+            return;
+    }
+    audio.play();
+}
+</script>
+
+</body>
+</html>
